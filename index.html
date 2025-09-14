@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños Emi 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: "Poppins", sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    /* Pantalla de bienvenida */
+    #pantalla-inicio {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    #pantalla-inicio h1 {
+      font-size: 2.5em;
+      color: #ff69b4;
+      margin-bottom: 20px;
+    }
+
+    #pantalla-inicio button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255,105,180,0.8);
+    }
+
+    #pantalla-inicio button:hover {
+      background: #ff85c1;
+      box-shadow: 0 0 25px rgba(255,105,180,1);
+    }
+
+    /* Fondo de fuegos artificiales */
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 20px;
+      text-shadow: 0 0 15px #ff69b4;
+    }
+
+    .carousel {
+      width: 350px;
+      height: 250px;
+      margin: 30px auto;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      border-radius: 20px;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+
+    /* 🎆 Mensajes bonitos con animación */
+    .mensaje {
+      font-size: 1.4em;
+      margin: 20px auto;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px 30px;
+      border-radius: 20px;
+      display: inline-block;
+      max-width: 700px;
+      line-height: 1.8;
+      text-align: center;
+      font-family: "Georgia", serif;
+      font-style: italic;
+      color: #fff0f5;
+      text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+
+      opacity: 0;
+      transform: translateY(30px);
+      animation: aparecer 2s ease forwards, brillo 3s ease-in-out infinite alternate;
+    }
+
+    .mensaje + .mensaje {
+      margin-top: 25px;
+      animation-delay: 1s; /* El segundo aparece después */
+    }
+
+    @keyframes aparecer {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes brillo {
+      from {
+        text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+      }
+      to {
+        text-shadow: 0 0 20px #ff85c1, 0 0 40px #ff1493;
+      }
+    }
+
+    /* VIDEO */
+    .video-container {
+      margin: 30px auto;
+      width: 60%;
+      max-width: 500px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Mensajes extras */
+    .extra-mensaje {
+      margin-top: 20px;
+      font-size: 1.3em;
+      background: rgba(255, 105, 180, 0.2);
+      padding: 15px;
+      border-radius: 15px;
+      display: inline-block;
+      min-height: 50px;
+    }
+
+    .boton-mensaje {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 1em;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(255,105,180,0.7);
+    }
+
+    .boton-mensaje:hover {
+      background: #ff85c1;
+      box-shadow: 0 0 20px rgba(255,105,180,1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla de inicio -->
+  <div id="pantalla-inicio">
+    <h1>🎉 ¡Feliz Cumpleaños Emi! 🎂</h1>
+    <button onclick="iniciarTarjeta()">✨ Comenzar ✨</button>
+  </div>
+
+  <!-- Contenido tarjeta -->
+  <div id="contenido" style="display:none;">
+    <h1>🎂 ¡Feliz Cumpleaños Emi! 🎆</h1>
+
+    <!-- Carrusel -->
+    <div class="carousel">
+      <img src="emi-1.jpg" class="active">
+      <img src="emi-2.jpg">
+      <img src="emi-3 (1).jpg">
+    </div>
+
+    <!-- Mensaje -->
+    <div class="mensaje">
+      💖 Hoy celebramos a una persona increíble.<br>
+      Que tu día esté lleno de sonrisas, abrazos y mucha felicidad. <br>
+      ¡Eres muy especial, Emi! ✨
+    </div>
+
+    <!-- Botón música (movido aquí 👇) -->
+    <br>
+    <button class="boton-mensaje" onclick="toggleMusica()">⏸️ Pausar Música</button>
+
+    <!-- Video -->
+    <div class="video-container">
+      <video controls>
+        <source src="TikVid.io_7319707117991120134.mp4" type="video/mp4">
+        Tu navegador no soporta el video.
+      </video>
+    </div>
+
+    <div class="mensaje">
+      🌹Hoy celebramos no solo tu cumpleaños, sino la fortuna de tenerte en nuestras vidas. 
+      Gracias por ser luz, alegría y ejemplo de bondad. Que cada sueño tuyo 
+      se cumpla y cada día te devuelva el amor inmenso que das.🌹
+    </div>
+
+    <div class="mensaje">
+      🌹Eres esa persona que transforma un día común en algo extraordinario con solo una sonrisa. 
+      En tu cumpleaños deseo que recibas tanto amor como el que siempre das, 
+      y que la felicidad te acompañe en cada paso.🌹
+    </div>
+
+    <!-- Mensajes extras -->
+    <div class="extra-mensaje" id="extraMensaje">
+      🌸 Aquí vendrán tus sorpresas 🌸
+    </div>
+    <br>
+    <button class="boton-mensaje" onclick="mostrarMensaje()">💌 click, click</button>
+
+  </div>
+
+  <!-- Música -->
+  <audio id="musica" loop>
+    <source src="MAGNA - ALGUIEN COMO TÚ.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    // Iniciar tarjeta
+    function iniciarTarjeta() {
+      document.getElementById("pantalla-inicio").style.display = "none";
+      document.getElementById("contenido").style.display = "block";
+      const musica = document.getElementById("musica");
+      musica.play(); // empieza la música con interacción garantizada
+    }
+
+    // Carrusel automático
+    let index = 0;
+    const images = document.querySelectorAll(".carousel img");
+    setInterval(() => {
+      if(images.length > 0){
+        images[index].classList.remove("active");
+        index = (index + 1) % images.length;
+        images[index].classList.add("active");
+      }
+    }, 3000);
+
+    // Música control
+    const musica = document.getElementById("musica");
+    let reproduciendo = true;
+
+    function toggleMusica() {
+      if (reproduciendo) {
+        musica.pause();
+        event.target.innerText = "🎵 Reproducir Música";
+      } else {
+        musica.play();
+        event.target.innerText = "⏸️ Pausar Música";
+      }
+      reproduciendo = !reproduciendo;
+    }
+
+    // Mensajes extras
+    const mensajes = [
+      "✨ Nunca olvides lo especial que eres ✨",
+      "💖 Gracias por llenar la vida de luz 💖",
+      "🌹 Que cada día te regale sonrisas 🌹",
+      "🎶 Eres como una canción que alegra todo 🎶",
+      "🎆 Te mereces un mundo lleno de magia 🎆"
+    ];
+
+    let mensajeIndex = 0;
+    function mostrarMensaje() {
+      const mensajeDiv = document.getElementById("extraMensaje");
+      mensajeDiv.innerHTML = mensajes[mensajeIndex];
+      mensajeIndex = (mensajeIndex + 1) % mensajes.length;
+    }
+
+    // Fuegos artificiales
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let fireworks = [];
+
+    class Firework {
+      constructor(x, y, colors) {
+        this.x = x;
+        this.y = y;
+        this.colors = colors;
+        this.particles = [];
+        for (let i = 0; i < 100; i++) {
+          this.particles.push({
+            x: x,
+            y: y,
+            angle: Math.random() * 2 * Math.PI,
+            speed: Math.random() * 4 + 1,
+            radius: Math.random() * 2 + 1,
+            alpha: 1
+          });
+        }
+      }
+      update() {
+        this.particles.forEach(p => {
+          p.x += Math.cos(p.angle) * p.speed;
+          p.y += Math.sin(p.angle) * p.speed;
+          p.alpha -= 0.01;
+        });
+      }
+      draw() {
+        this.particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, 2 * Math.PI);
+          ctx.fillStyle = `rgba(${this.colors},${p.alpha})`;
+          ctx.fill();
+        });
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = "rgba(0,0,0,0.2)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      fireworks.forEach((f, i) => {
+        f.update();
+        f.draw();
+        if (f.particles.every(p => p.alpha <= 0)) fireworks.splice(i, 1);
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    setInterval(() => {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height / 2;
+      const colors = `${Math.random()*255},${Math.random()*255},${Math.random()*255}`;
+      fireworks.push(new Firework(x, y, colors));
+    }, 1000);
+
+    animate();
+  </script>
+</body>
+</html>
